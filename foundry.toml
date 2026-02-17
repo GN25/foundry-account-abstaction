@@ -1,0 +1,30 @@
+[profile.default]
+src = "src/ethereum"
+test = "test/ethereum"
+script = "script"
+out = "out"
+libs = ["lib"]
+remappings = [
+    '@openzeppelin/contracts=lib/openzeppelin-contracts/contracts',
+    'account-abstraction/=lib/account-abstraction/contracts/',
+]
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+
+[profile.zksync]
+src = "src/zksync"
+script = "script/zksync"
+test = "test/zksync"
+out = "zkout"
+libs = [
+    "lib/foundry-era-contracts",
+    "lib/openzeppelin-contracts",
+    "lib/forge-std",
+]
+# Only include ZKsync-compatible libraries, exclude account-abstraction
+fs_permissions = [{ access = "read-write", path = "./" }]
+remappings = ['@openzeppelin/contracts=lib/openzeppelin-contracts/contracts']
+via_ir = true
+optimizer = true
+optimizer_runs = 200
